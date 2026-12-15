@@ -1,4 +1,4 @@
-print("=====Мій калькулятор====="
+print("=====Мій калькулятор=====")
       import streamlit as st
 
 st.title("Yup! I have an app")
