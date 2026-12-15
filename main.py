@@ -1,34 +1,22 @@
-print("=====Мій калькулятор=====")
-a = float(input("Введіть перше число:"))
-b = float(input("Введіть друге число:"))
-print ("Оберіть дію:")
-print ("1 - Додавання(+)")
-print ("2 - Віднімання (-)")
-print ("3 - Множення (*)")
-print ("4 - Ділення(/)")
+print("=====Мій калькулятор====="
+      import streamlit as st
 
-d = input("Ваш вибір:")
-if d =="1":
-    result=a+b
-    print("Результат:",result)
-    
-elif d == "2":
-    result =a-b
-    print("Результат:",result)
-    
-elif d == "3":
-    result = a*b
-    print ("Результат:",result)
+st.title("Yup! I have an app")
 
-elif d == "4":
-    if b!=0:
-        result = a/b
-        print("Результат:",result)
-    else:
-        print("Помилка! На нуль ділити не можна.")
-else:
-        print("Неправильний вибір!")
-    
-    
+a = st.number_input("Введіть перше число:", value=0.0)
+b = st.number_input("Введіть друге число:", value=0.0)
 
-    
+d = st.selectbox("Оберіть дію:", ["1. Додавання (+)", "2. Віднімання (-)", "3. Множення (*)", "4. Ділення (/)"])
+
+if st.button("Порахувати"):
+    if d.startswith("1"):
+        st.success(f"Результат: {a + b}")
+    elif d.startswith("2"):
+    st.success(f"Результат: {a - b}")
+    elif d.startswith("3"):
+        st.success(f"Результат: {a * b}")
+    elif d.startswith("4"):
+        if b != 0:
+            st.success(f"Результат: {a / b}")
+        else:
+            st.error("Помилка! На нуль ділити не можна.")
